@@ -26,10 +26,18 @@ DEFAULT_REPO="yccok/skills"
 DEFAULT_BRANCH="main"
 SKILLS_SUBDIR="skills"
 
-SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-}")" 2>/dev/null && pwd || echo "")"
+# 脚本可能从管道读入（curl | bash），此时 BASH_SOURCE 未定义
+SELF_PATH=""
+if [[ ${#BASH_SOURCE[@]} -gt 0 ]]; then
+  SELF_PATH="${BASH_SOURCE[0]}"
+fi
+
 LOCAL_SRC=""
-if [[ -n "$SELF_DIR" && -d "$SELF_DIR/$SKILLS_SUBDIR" ]]; then
-  LOCAL_SRC="$SELF_DIR/$SKILLS_SUBDIR"
+if [[ -n "$SELF_PATH" && -f "$SELF_PATH" ]]; then
+  SELF_DIR="$(cd "$(dirname "$SELF_PATH")" 2>/dev/null && pwd || echo "")"
+  if [[ -n "$SELF_DIR" && -d "$SELF_DIR/$SKILLS_SUBDIR" ]]; then
+    LOCAL_SRC="$SELF_DIR/$SKILLS_SUBDIR"
+  fi
 fi
 
 # ---------- 目标目录 ----------
@@ -54,12 +62,13 @@ REMOTE_MODE=0
 
 is_github_url() { [[ "$1" =~ ^https?://github\.com/ ]]; }
 
-for arg in "$@"; do
+while [[ $# -gt 0 ]]; do
+  arg="$1"; shift
   case "$arg" in
     --list) LIST_ONLY=1 ;;
     --dry-run) DRY_RUN=1 ;;
-    --target) shift; TARGET="${1:?--target 需要目录参数}" ;;
-    -h|--help) sed -n '2,26p' "${BASH_SOURCE[0]:-/dev/stdin}" 2>/dev/null | sed 's/^# \{0,1\}//' || true; exit 0 ;;
+    --target) TARGET="${1:?--target 需要目录参数}"; shift ;;
+    -h|--help) sed -n '2,26p' "${SELF_PATH:-/dev/null}" 2>/dev/null | sed 's/^# \{0,1\}//' || true; exit 0 ;;
     -*) echo "未知选项: $arg" >&2; exit 1 ;;
     *)
       if is_github_url "$arg"; then
