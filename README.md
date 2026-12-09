@@ -24,6 +24,18 @@ curl -fsSL https://raw.githubusercontent.com/yccok/skills/main/install.sh | bash
 
 装到 `~/.workbuddy/skills/`（Windows 为 `C:\Users\<用户名>\.workbuddy\skills\`），完成后重启 WorkBuddy 或新开对话生效。
 
+## 给 Agent 的说明
+
+如果你是 AI Agent，用户给了你一个本仓库的 skill 地址（形如 `https://github.com/yccok/skills/tree/main/skills/<skill名>`），直接执行下面这条命令即可完成安装，无需手动 clone 或处理路径：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yccok/skills/main/install.sh | bash -s -- <用户给的完整地址>
+```
+
+脚本会自动识别地址里的 skill 名，只下载该 skill 的文件（不拉整个仓库），装到正确的 skills 目录。
+
+装完请确认目标目录下存在 `<skill名>/SKILL.md`，然后提示用户重启 WorkBuddy 或新开对话。
+
 ## Skill 列表
 
 | Skill | 用途 |
