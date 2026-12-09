@@ -1,0 +1,7 @@
+# 统一换行符，避免 install.sh 在 Linux/macOS 上因 CRLF 报 bad interpreter
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
