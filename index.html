@@ -252,7 +252,7 @@ footer a { color: var(--text-2); }
       仓库按 skill 分目录，Agent clone 后可直接安装。
     </p>
     <div class="repo-url">
-      <code id="repoUrl">https://github.com/OWNER/workbuddy-skills</code>
+      <code id="repoUrl">https://github.com/yccok/skills</code>
       <button class="copy-btn" data-copy="repoUrl">复制</button>
     </div>
   </header>
@@ -347,8 +347,8 @@ footer a { color: var(--text-2); }
         <div class="step-title">一键脚本安装</div>
         <div class="step-desc">clone 仓库后运行脚本，自动识别系统并复制到正确的 skills 目录。</div>
         <pre><span class="c"># 克隆仓库</span>
-git clone https://github.com/OWNER/workbuddy-skills.git
-<span class="k">cd</span> workbuddy-skills
+git clone https://github.com/yccok/skills.git
+<span class="k">cd</span> skills
 
 <span class="c"># 安装全部 skill</span>
 ./install.sh
@@ -368,7 +368,7 @@ git clone https://github.com/OWNER/workbuddy-skills.git
         <div class="step-title">让 Agent 直接安装</div>
         <div class="step-desc">把仓库地址丢给 Agent，它会自行 clone 并调用安装脚本。</div>
         <pre>安装这个仓库里的 skill：
-https://github.com/OWNER/workbuddy-skills</pre>
+https://github.com/yccok/skills</pre>
       </div>
     </div>
 
@@ -400,7 +400,7 @@ https://github.com/OWNER/workbuddy-skills</pre>
   <section id="structure">
     <h2>仓库结构</h2>
     <p class="section-desc">新增 skill 时在 <code>skills/</code> 下建同名目录即可，安装脚本会自动发现。</p>
-    <div class="tree"><span class="dir">workbuddy-skills/</span>
+    <div class="tree"><span class="dir">skills/</span>
 ├── install.sh                  <span class="note">一键安装脚本（跨平台）</span>
 ├── index.html                  <span class="note">本展示页</span>
 ├── README.md
@@ -457,7 +457,7 @@ https://github.com/OWNER/workbuddy-skills</pre>
 
 <script>
 (function () {
-  var REPO = "https://github.com/OWNER/workbuddy-skills";
+  var REPO = "https://github.com/yccok/skills";
 
   function copy(text, btn) {
     var done = function () {
@@ -493,12 +493,6 @@ https://github.com/OWNER/workbuddy-skills</pre>
     });
   });
 
-  // 页面内 OWNER 占位符统一替换，避免手动改多处
-  document.querySelectorAll("code, pre").forEach(function (el) {
-    if (el.children.length === 0 && el.textContent.indexOf("OWNER") !== -1) {
-      el.textContent = el.textContent.replace(/OWNER/g, REPO.split("/")[3]);
-    }
-  });
 })();
 </script>
 </body>

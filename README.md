@@ -10,7 +10,7 @@
 
 ```bash
 git clone <REPO_URL>
-cd workbuddy-skills
+cd skills
 ./install.sh                    # 安装全部
 ./install.sh vn-title-generator # 只装指定 skill
 ```
@@ -28,7 +28,7 @@ cd workbuddy-skills
 
 **方式三：直接给 Agent 一句话**
 
-> 安装这个仓库里的 skill：https://github.com/<OWNER>/workbuddy-skills
+> 安装这个仓库里的 skill：https://github.com/yccok/skills
 
 Agent 会自行 clone 并调用 `install.sh`。
 
@@ -46,7 +46,7 @@ Agent 会自行 clone 并调用 `install.sh`。
 ## 目录结构
 
 ```
-workbuddy-skills/
+skills/
 ├── install.sh                  # 一键安装脚本（跨平台）
 ├── index.html                  # 展示页（GitHub Pages 可直接托管）
 ├── README.md
@@ -74,7 +74,7 @@ workbuddy-skills/
 `index.html` 是纯静态单文件，无外部依赖，直接双击打开或用 GitHub Pages 托管：
 
 - GitHub 仓库 → Settings → Pages → Source 选 `main` 分支 `/` 根目录
-- 访问 `https://<OWNER>.github.io/workbuddy-skills/`
+- 访问 `https://yccok.github.io/skills/`（已开启 GitHub Pages）
 
 ## 依赖
 
