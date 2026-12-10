@@ -129,7 +129,7 @@ h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 
 .copy-row code {
   flex: 1; min-width: 0;
   font-family: var(--mono); font-size: 12.5px; color: var(--text-2);
-  overflow-x: auto; white-space: nowrap;
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.55;
 }
 .copy-btn {
   flex-shrink: 0;
@@ -168,10 +168,10 @@ footer a { color: var(--text-2); }
 
     <div class="howto">
       <div class="howto-title">怎么装</div>
-      <div class="howto-desc">复制下面任意一个 skill 的地址，直接发给 Agent 就行。装到 <code>~/.workbuddy/skills/</code>，完成后新开一个对话生效。</div>
+      <div class="howto-desc">复制下面任意一句，直接发给 Agent 就行。装到 <code>~/.workbuddy/skills/</code>，完成后新开一个对话生效。</div>
       <div class="copy-row">
         <span class="label">装全部</span>
-        <code id="repoUrl">https://github.com/yccok/skills</code>
+        <code id="repoUrl">帮我安装这个仓库里的全部skill: https://github.com/yccok/skills</code>
         <button class="copy-btn" data-copy="repoUrl">复制</button>
       </div>
     </div>
@@ -203,7 +203,7 @@ footer a { color: var(--text-2); }
         </ul>
         <div class="copy-row">
           <span class="label">安装</span>
-          <code id="url1">https://github.com/yccok/skills/tree/main/skills/apparel-selling-core-generator</code>
+          <code id="url1">帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/apparel-selling-core-generator</code>
           <button class="copy-btn" data-copy="url1">复制</button>
         </div>
       </div>
@@ -231,7 +231,7 @@ footer a { color: var(--text-2); }
         </ul>
         <div class="copy-row">
           <span class="label">安装</span>
-          <code id="url2">https://github.com/yccok/skills/tree/main/skills/vn-title-generator</code>
+          <code id="url2">帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/vn-title-generator</code>
           <button class="copy-btn" data-copy="url2">复制</button>
         </div>
       </div>
@@ -258,7 +258,7 @@ footer a { color: var(--text-2); }
         </ul>
         <div class="copy-row">
           <span class="label">安装</span>
-          <code id="url3">https://github.com/yccok/skills/tree/main/skills/apparel-selling-points</code>
+          <code id="url3">帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/apparel-selling-points</code>
           <button class="copy-btn" data-copy="url3">复制</button>
         </div>
       </div>
@@ -272,34 +272,49 @@ footer a { color: var(--text-2); }
 
 <script>
 (function () {
+  function flash(btn, label, ok) {
+    if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+    btn.textContent = label;
+    btn.classList.toggle("done", !!ok);
+    clearTimeout(btn._timer);
+    btn._timer = setTimeout(function () {
+      btn.textContent = btn.dataset.orig;
+      btn.classList.remove("done");
+    }, 1600);
+  }
+
+  function selectFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
   function copy(text, btn) {
-    var done = function () {
-      var old = btn.textContent;
-      btn.textContent = "已复制";
-      btn.classList.add("done");
-      setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
+    function after(ok) { flash(btn, ok ? "已复制" : "复制失败", ok); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { after(true); },
+        function () { after(selectFallback(text)); }
+      );
     } else {
-      fallback();
-    }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "absolute";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) {}
-      document.body.removeChild(ta);
+      after(selectFallback(text));
     }
   }
 
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-copy");
-      copy(document.getElementById(id).textContent.trim(), btn);
+      var target = document.getElementById(btn.getAttribute("data-copy"));
+      if (target) copy(target.textContent.trim(), btn);
     });
   });
 })();
