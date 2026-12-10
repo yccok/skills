@@ -7,7 +7,7 @@
 **给 Agent 的一句话**（最省事，直接复制）：
 
 ```
-安装这个 skill：https://github.com/yccok/skills/tree/main/skills/<skill名>
+帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/<skill名>
 ```
 
 **手动一条命令**：
