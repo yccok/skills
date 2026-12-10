@@ -40,6 +40,7 @@ curl -fsSL https://raw.githubusercontent.com/yccok/skills/main/install.sh | bash
 
 | Skill | 用途 |
 |---|---|
+| [apparel-selling-core-generator](skills/apparel-selling-core-generator/) | 服装上新文案全案：场景卖点 + 12 条标题核心词（中文） |
 | [apparel-selling-points](skills/apparel-selling-points/) | 服装类目场景化卖点生成（中文） |
 | [vn-title-generator](skills/vn-title-generator/) | 越南语电商标题生成 + 平台违规词拦截 |
 
