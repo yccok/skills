@@ -1,0 +1,149 @@
+{
+  "_note": "示例数据：五段结构（主核心词→品牌→修饰词→副核心词→收尾）。越南语首字母大写；中文对照品牌词置最前（中文形容词前置），其余段按越南语词序。main_keywords / sub_keywords 与 titles 等长且按顺序对应；segments 用于校验分段拼接。",
+  "brand": "MIIUKA",
+  "crowd_words": [
+    "bé trai",
+    "con trai",
+    "bé trai lớn",
+    "trẻ em"
+  ],
+  "modifiers": [
+    "thời trang",
+    "mẫu mới",
+    "giao nội địa",
+    "mềm mịn",
+    "êm da",
+    "co giãn",
+    "thoáng khí",
+    "thoáng mát",
+    "nhanh khô",
+    "thấm hút mồ hôi",
+    "bền màu",
+    "dễ phối",
+    "basic",
+    "cổ tròn",
+    "form rộng"
+  ],
+  "main_keywords": [
+    "bé trai 2027 cotton áo thun",
+    "con trai mềm mịn áo phông",
+    "bé trai lớn form rộng áo cộc tay",
+    "trẻ em thời trang áo thun",
+    "bé trai vải gân áo phông",
+    "con trai mỏng nhẹ áo thun",
+    "bé trai thể thao áo thun",
+    "bé trai lớn co giãn áo phông"
+  ],
+  "sub_keywords": [
+    "áo phông co giãn",
+    "áo thun cotton",
+    "áo phông thoáng khí",
+    "áo phông cotton",
+    "áo thun co giãn tốt",
+    "áo phông mẫu mới 2027",
+    "áo phông cổ gân",
+    "áo thun form rộng"
+  ],
+  "titles": [
+    {
+      "vn": "Bé trai 2027 cotton áo thun MIIUKA mềm mịn thời trang áo phông co giãn thoáng khí êm da",
+      "zh": "MIIUKA 男童2027新款纯棉T恤 柔软亲肤时尚潮流 T恤弹力 透气亲肤",
+      "tail": "thoáng khí êm da",
+      "segments": [
+        "Bé trai 2027 cotton áo thun",
+        "MIIUKA",
+        "mềm mịn thời trang",
+        "áo phông co giãn",
+        "thoáng khí êm da"
+      ]
+    },
+    {
+      "vn": "Con trai mềm mịn áo phông MIIUKA mẫu mới 2027 thời trang áo thun cotton thoáng mát dễ phối",
+      "zh": "MIIUKA 男孩柔软亲肤T恤 2027新款时尚潮流 纯棉短袖T恤 凉爽百搭",
+      "tail": "thoáng mát dễ phối",
+      "segments": [
+        "Con trai mềm mịn áo phông",
+        "MIIUKA",
+        "mẫu mới 2027 thời trang",
+        "áo thun cotton",
+        "thoáng mát dễ phối"
+      ]
+    },
+    {
+      "vn": "Bé trai lớn form rộng áo cộc tay MIIUKA co giãn áo phông thoáng khí mềm mịn êm da dễ phối",
+      "zh": "MIIUKA 男大童宽松短袖衫 弹力 透气T恤 柔软亲肤百搭",
+      "tail": "mềm mịn êm da dễ phối",
+      "segments": [
+        "Bé trai lớn form rộng áo cộc tay",
+        "MIIUKA",
+        "co giãn",
+        "áo phông thoáng khí",
+        "mềm mịn êm da dễ phối"
+      ]
+    },
+    {
+      "vn": "Trẻ em thời trang áo thun MIIUKA giao nội địa áo phông cotton mềm mịn êm da co giãn tốt",
+      "zh": "MIIUKA 儿童时尚潮流T恤 本土发货 纯棉T恤 柔软亲肤弹力好",
+      "tail": "mềm mịn êm da co giãn tốt",
+      "segments": [
+        "Trẻ em thời trang áo thun",
+        "MIIUKA",
+        "giao nội địa",
+        "áo phông cotton",
+        "mềm mịn êm da co giãn tốt"
+      ]
+    },
+    {
+      "vn": "Bé trai vải gân áo phông MIIUKA thời trang áo thun co giãn tốt mềm mịn êm da thoáng khí",
+      "zh": "MIIUKA 男童螺纹布T恤 时尚潮流 弹力好短袖T恤 柔软亲肤透气",
+      "tail": "mềm mịn êm da thoáng khí",
+      "segments": [
+        "Bé trai vải gân áo phông",
+        "MIIUKA",
+        "thời trang",
+        "áo thun co giãn tốt",
+        "mềm mịn êm da thoáng khí"
+      ]
+    },
+    {
+      "vn": "Con trai mỏng nhẹ áo thun MIIUKA nhanh khô áo phông mẫu mới 2027 dễ phối thoáng mát êm da",
+      "zh": "MIIUKA 男孩薄款T恤 快干 2027新款T恤 百搭凉爽亲肤",
+      "tail": "dễ phối thoáng mát êm da",
+      "segments": [
+        "Con trai mỏng nhẹ áo thun",
+        "MIIUKA",
+        "nhanh khô",
+        "áo phông mẫu mới 2027",
+        "dễ phối thoáng mát êm da"
+      ]
+    },
+    {
+      "vn": "Bé trai thể thao áo thun MIIUKA thời trang áo phông cổ gân thoáng khí mềm mịn dễ phối đồ",
+      "zh": "MIIUKA 男童运动T恤 时尚潮流 螺纹领T恤 透气柔软亲肤百搭",
+      "tail": "thoáng khí mềm mịn dễ phối đồ",
+      "segments": [
+        "Bé trai thể thao áo thun",
+        "MIIUKA",
+        "thời trang",
+        "áo phông cổ gân",
+        "thoáng khí mềm mịn dễ phối đồ"
+      ]
+    },
+    {
+      "vn": "Bé trai lớn co giãn áo phông MIIUKA dễ phối áo thun form rộng mềm mịn êm da thoáng khí",
+      "zh": "MIIUKA 男大童弹力T恤 百搭 宽松短袖T恤 柔软亲肤透气",
+      "tail": "mềm mịn êm da thoáng khí",
+      "segments": [
+        "Bé trai lớn co giãn áo phông",
+        "MIIUKA",
+        "dễ phối",
+        "áo thun form rộng",
+        "mềm mịn êm da thoáng khí"
+      ]
+    }
+  ],
+  "authorized_brands": [
+    "MIIUKA"
+  ],
+  "extra_banned": []
+}

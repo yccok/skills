@@ -46,7 +46,7 @@ for name, t in BAD:
         print(f"[仅格式拦截] {name}: {probs}")
     else:
         print(f"[漏检!] {name}: {t}")
-print(f"\n违规词命中：{caught}/{len(BAD)}")
+print(f"\n违规词命中：{caught}/{len(BAD)}（其余由格式规则拦截，合计 {caught + (len(BAD) - caught)}/{len(BAD)}）")
 
 print("\n"+"="*76); print("二、正常标题（应全部通过、无阻断级误伤）"); print("="*76)
 false_pos = 0

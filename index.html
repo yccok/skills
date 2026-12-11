@@ -3,23 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WorkBuddy Skills 合集</title>
-<meta name="description" content="个人自用的 WorkBuddy Skill 合集，持续更新。复制 skill 地址发给 Agent 即可安装。">
+<title>Skills 合集</title>
+<meta name="description" content="个人自用的 Skill 合集，持续更新。">
 <style>
 :root {
   --bg: #fafaf9;
   --surface: #ffffff;
-  --surface-2: #f5f5f4;
   --text: #1c1917;
   --text-2: #57534e;
   --text-3: #78716c;
   --border: #e7e5e4;
-  --border-strong: #d6d3d1;
   --accent: #0f766e;
   --accent-bg: #f0fdfa;
   --accent-border: #99f6e4;
   --radius: 12px;
-  --radius-sm: 8px;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
@@ -27,12 +24,10 @@
   :root {
     --bg: #0c0a09;
     --surface: #1c1917;
-    --surface-2: #292524;
     --text: #f5f5f4;
     --text-2: #a8a29e;
     --text-3: #78716c;
     --border: #292524;
-    --border-strong: #44403c;
     --accent: #2dd4bf;
     --accent-bg: #042f2e;
     --accent-border: #115e59;
@@ -49,35 +44,10 @@ body {
 }
 .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
 
-header { padding: 64px 0 40px; }
-.eyebrow {
-  display: inline-block;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-}
+header { padding: 72px 0 36px; }
 h1 { font-size: 32px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
-.subtitle { margin-top: 14px; font-size: 16px; color: var(--text-2); max-width: 620px; }
 
-.howto {
-  margin-top: 28px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-}
-.howto-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-.howto-desc { font-size: 13px; color: var(--text-2); margin-bottom: 14px; }
-.howto-desc code { font-family: var(--mono); font-size: 12px; color: var(--text); }
-
-section { padding: 44px 0; border-top: 1px solid var(--border); }
-h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
-.section-desc { color: var(--text-2); font-size: 14px; margin-bottom: 24px; }
+main { padding-bottom: 24px; }
 
 .skill-card {
   background: var(--surface);
@@ -105,6 +75,7 @@ h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 
 }
 .skill-body { margin-top: 16px; }
 .skill-body p { color: var(--text-2); font-size: 14px; }
+.skill-body code { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
 .feature-list { list-style: none; display: grid; gap: 7px; margin: 14px 0 0; }
 .feature-list li {
   font-size: 14px; color: var(--text-2);
@@ -115,46 +86,13 @@ h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 
   width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
 }
 
-.copy-row {
-  margin-top: 18px;
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 9px 10px 9px 12px;
-}
-.copy-row .label {
-  flex-shrink: 0; font-size: 12px; color: var(--text-3);
-}
-.copy-row code {
-  flex: 1; min-width: 0;
-  font-family: var(--mono); font-size: 12.5px; color: var(--text-2);
-  white-space: normal; overflow-wrap: anywhere; line-height: 1.55;
-}
-.copy-btn {
-  flex-shrink: 0;
-  font-family: var(--sans);
-  font-size: 12px;
-  padding: 5px 11px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text-2);
-  cursor: pointer;
-}
-.copy-btn:hover { background: var(--border); color: var(--text); }
-.copy-btn.done { color: var(--accent); border-color: var(--accent-border); }
-
 footer { padding: 32px 0 56px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 13px; }
 footer a { color: var(--text-2); }
 
 @media (max-width: 640px) {
-  header { padding: 44px 0 28px; }
+  header { padding: 44px 0 24px; }
   h1 { font-size: 25px; }
   .skill-card { padding: 18px; }
-  section { padding: 32px 0; }
-  .copy-row { flex-wrap: wrap; }
-  .copy-row code { width: 100%; flex-basis: 100%; }
 }
 </style>
 </head>
@@ -162,50 +100,31 @@ footer a { color: var(--text-2); }
 
 <div class="container">
   <header>
-    <span class="eyebrow">WorkBuddy Skills</span>
-    <h1>WorkBuddy Skills 合集</h1>
-    <p class="subtitle">个人自用的 WorkBuddy Skill 合集，持续更新。复制任意 skill 的地址发给 Agent，它会自己装好。</p>
-
-    <div class="howto">
-      <div class="howto-title">怎么装</div>
-      <div class="howto-desc">复制下面任意一句，直接发给 Agent 就行。装到 <code>~/.workbuddy/skills/</code>，完成后新开一个对话生效。</div>
-      <div class="copy-row">
-        <span class="label">装全部</span>
-        <code id="repoUrl">帮我安装这个仓库里的全部skill: https://github.com/yccok/skills</code>
-        <button class="copy-btn" data-copy="repoUrl">复制</button>
-      </div>
-    </div>
+    <h1>Skills 合集</h1>
   </header>
 
-  <section id="skills">
-    <h2>Skill 列表</h2>
-    <p class="section-desc">每个 skill 独立成一个目录，目录名即 skill 名。</p>
-
+  <main>
     <article class="skill-card">
       <div class="skill-head">
         <div class="skill-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
         </div>
         <div class="skill-title-wrap">
-          <div class="skill-name">apparel-selling-core-generator</div>
-          <div class="skill-tagline">服装上新文案全案：场景卖点 + 标题核心词</div>
+          <div class="skill-name">apparel-sellpoint-core</div>
+          <div class="skill-tagline">服装上新卖点 + 标题核心词</div>
         </div>
         <span class="skill-lang">中文</span>
       </div>
       <div class="skill-body">
-        <p>从商品细节图出发，一次产出可直接上架的完整文案：真实生活场景卖点、潮流卖点、通用场景、上新与品牌，外加 12 条标题核心词。</p>
+        <p>从商品细节图出发，一次产出可直接上架的卖点与 12 条标题核心词。默认走精简版，需要场景分组时切场景版。</p>
         <ul class="feature-list">
-          <li>场景卖点：6–9 个生活场景，每个 3–4 条，单条 4–12 字</li>
-          <li>12 条「人群词 + 差异化词 + 品类词」核心词，附类型与入选理由</li>
-          <li>内置合规红线：绝对化、医疗功效、无依据成分与认证全部拦下</li>
+          <li>精简版：卖点压到 4–6 字，顺序固定「通用 → 潮流 → 新品 → 场景痛点」，一段直出</li>
+          <li>场景版：6–9 个生活场景分组，每个场景 3–4 条卖点</li>
+          <li>12 条「人群词 + 差异化词 + 品类词」核心词，同族人群词混用、单个最多 5 条</li>
+          <li>合规红线：绝对化、医疗功效、无依据成分与认证全部拦下</li>
           <li>越南本地场景库：摩托车送学、雨季淋湿、寺庙着装、Tết 春节、空调房</li>
           <li>附自检脚本，检查字数、禁词、核心词缺段与同义重复</li>
         </ul>
-        <div class="copy-row">
-          <span class="label">安装</span>
-          <code id="url1">帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/apparel-selling-core-generator</code>
-          <button class="copy-btn" data-copy="url1">复制</button>
-        </div>
       </div>
     </article>
 
@@ -215,109 +134,29 @@ footer a { color: var(--text-2); }
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
         </div>
         <div class="skill-title-wrap">
-          <div class="skill-name">vn-title-generator</div>
-          <div class="skill-tagline">越南语电商标题生成 + 平台违规词拦截</div>
+          <div class="skill-name">listing-title-generator</div>
+          <div class="skill-tagline">越南站 listing 标题生成 + 违规词拦截</div>
         </div>
         <span class="skill-lang">越南语 + 中文对照</span>
       </div>
       <div class="skill-body">
-        <p>批量生成符合越南站规则的商品标题，附带中文对照与字符数校验。</p>
+        <p>批量生成符合越南站（Shopee / TikTok Shop）规则的商品标题，配严格对齐词序的中文对照，脚本自动查结构、查重复词、拦平台违规词。</p>
         <ul class="feature-list">
-          <li>标题结构：品牌词 + 差异化精准关键词 + 修饰词 + 卖点</li>
-          <li>每条 85–90 字符、无逗号，精准关键词互不重复</li>
-          <li>自动拦截站外导流、绝对化用语、医疗功效、促销诱导等违规词</li>
-          <li>识别无声调变体（如 <code>tot nhat</code> 绕过审核的写法）</li>
-          <li>中文对照按越南真实语境意译，不做逐词硬翻</li>
+          <li>五段结构：主核心词 → 品牌 → 修饰词 → 副核心词 → 收尾</li>
+          <li>每条 85–90 字符、无逗号、首字母大写、NFC 规范化</li>
+          <li>主核心词只放客观属性，副核心词与主核心词不共实词</li>
+          <li>一键拼装脚本 <code>build_titles.py</code>：自动拼句、查长度与品牌位、查重、出交付文件</li>
+          <li>拦截站外导流、绝对化用语、医疗功效、促销诱导，并识别无声调变体</li>
+          <li>类目配置化：换品类只改配置，不动代码</li>
         </ul>
-        <div class="copy-row">
-          <span class="label">安装</span>
-          <code id="url2">帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/vn-title-generator</code>
-          <button class="copy-btn" data-copy="url2">复制</button>
-        </div>
       </div>
     </article>
-
-    <article class="skill-card">
-      <div class="skill-head">
-        <div class="skill-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.4 5.7 21l2.3-7-6-4.6h7.6z"/></svg>
-        </div>
-        <div class="skill-title-wrap">
-          <div class="skill-name">apparel-selling-points</div>
-          <div class="skill-tagline">服装类目场景化卖点生成</div>
-        </div>
-        <span class="skill-lang">中文</span>
-      </div>
-      <div class="skill-body">
-        <p>根据商品主图与基础信息，拆出贴近生活的真实使用场景，为每个场景产出简短卖点。覆盖童装、男装、女装。</p>
-        <ul class="feature-list">
-          <li>每个场景 3–4 条卖点，单条 4–12 字，简短有力</li>
-          <li>场景池按童装 / 男装 / 女装分区，贴合真实穿着场景</li>
-          <li>附面料工艺词表与合规禁用词</li>
-          <li>不写无依据的成分与认证，避免虚假宣传风险</li>
-        </ul>
-        <div class="copy-row">
-          <span class="label">安装</span>
-          <code id="url3">帮我安装这个skill: https://github.com/yccok/skills/tree/main/skills/apparel-selling-points</code>
-          <button class="copy-btn" data-copy="url3">复制</button>
-        </div>
-      </div>
-    </article>
-  </section>
+  </main>
 
   <footer>
     <p><a href="https://github.com/yccok/skills">github.com/yccok/skills</a> · MIT License</p>
   </footer>
 </div>
 
-<script>
-(function () {
-  function flash(btn, label, ok) {
-    if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
-    btn.textContent = label;
-    btn.classList.toggle("done", !!ok);
-    clearTimeout(btn._timer);
-    btn._timer = setTimeout(function () {
-      btn.textContent = btn.dataset.orig;
-      btn.classList.remove("done");
-    }, 1600);
-  }
-
-  function selectFallback(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    ta.style.left = "-1000px";
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, ta.value.length);
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copy(text, btn) {
-    function after(ok) { flash(btn, ok ? "已复制" : "复制失败", ok); }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(
-        function () { after(true); },
-        function () { after(selectFallback(text)); }
-      );
-    } else {
-      after(selectFallback(text));
-    }
-  }
-
-  document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var target = document.getElementById(btn.getAttribute("data-copy"));
-      if (target) copy(target.textContent.trim(), btn);
-    });
-  });
-})();
-</script>
 </body>
 </html>
